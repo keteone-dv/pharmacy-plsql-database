@@ -92,7 +92,7 @@ WHERE id_dci_principio_ativo IN (101, 102);
 
 -- Delete a medication
 DELETE FROM Medication
-WHERE id_medicamento = 102;
+WHERE id_medicamento = 3;
 COMMIT;
 
 SELECT id_dci_principio_ativo, total_medicamentos
@@ -104,16 +104,21 @@ DELETE FROM Medication;
 COMMIT;
 
 --========check audit trigger==========
+-- The table was emptied above, so insert a row to test with
+INSERT INTO MEDICATION (ID_MEDICAMENTO, NOME_COMERCIAL, ID_DCI_PRINCIPIO_ATIVO, PRECO_EMBALAGEM, CODIGO_REGISTRO)
+VALUES (2001, 'Audit Test', 101, 5.00, 8001);
+COMMIT;
+
 -- Change a price
 UPDATE MEDICATION
 SET PRECO_EMBALAGEM = PRECO_EMBALAGEM + 2
-WHERE ROWNUM = 1;
+WHERE ID_MEDICAMENTO = 2001;
 
 COMMIT;
 
 -- Delete a medicine
 DELETE FROM MEDICATION
-WHERE ROWNUM = 1;
+WHERE ID_MEDICAMENTO = 2001;
 
 COMMIT;
 
