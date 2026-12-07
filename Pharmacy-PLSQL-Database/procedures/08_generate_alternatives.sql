@@ -44,7 +44,9 @@ BEGIN
               AND a.id_medicamento_alt = p_med_id
       );
 
-    COMMIT;
+    -- No COMMIT here: this procedure runs inside the INSERT that fired
+    -- trg_generate_alternatives, and Oracle forbids COMMIT in a trigger (ORA-04092).
+    -- The caller's transaction commits the rows.
 EXCEPTION
     WHEN NO_DATA_FOUND THEN
         DBMS_OUTPUT.PUT_LINE('Medication not found for alternative generation: ' || p_med_id);
